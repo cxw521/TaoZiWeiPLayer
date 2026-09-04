@@ -1,0 +1,751 @@
+@charset "utf-8";
+/**************************************************
+ * 桃子味 Player - 小屏幕样式修复
+ * 基于 MKOnlinePlayer v2.3 / Vue-mmPlayer 风格
+ *************************************************/
+
+/* ================= 小于 900px（平板/手机横屏） ================= */
+@media screen and (max-width: 900px) {
+    /* 隐藏桌面头部 logo */
+    .header {
+        display: none;
+    }
+
+    /* 主体顶格 */
+    .center {
+        top: 0;
+        bottom: 80px;
+    }
+
+    /* 顶部 tab 栏 */
+    .btn-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 46px;
+        z-index: 100;
+        background: rgba(15, 20, 28, .55);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+    .btn-box {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0 8px;
+    }
+    .btn-box::-webkit-scrollbar {
+        display: none;
+    }
+    .btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        padding: 0 12px;
+        margin: 0 4px;
+        border: none;
+        border-radius: 16px;
+        background: transparent;
+        color: rgba(255, 255, 255, .65);
+        font-size: 13px;
+        line-height: 1;
+        white-space: nowrap;
+        transition: all .2s ease;
+    }
+    .btn:hover {
+        color: rgba(255, 255, 255, .9);
+        background: rgba(255, 255, 255, .06);
+    }
+    .btn-box .active {
+        color: #ff9e80;
+        background: rgba(255, 158, 128, .12);
+        font-weight: 500;
+        box-shadow: 0 0 0 1px rgba(255, 158, 128, .25);
+    }
+    .btn-box .active:after {
+        display: none;
+    }
+
+    /* 调出播放器按钮 */
+    .btn[data-action='player'] {
+        display: inline-flex;
+    }
+
+    /* 内容区域 */
+    .data-area {
+        top: 46px;
+        right: 0;
+        left: 0;
+        bottom: 0;
+        padding: 8px 12px 12px;
+    }
+    .data-box {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 0;
+    }
+
+    /* ===== 正在播放 / 搜索结果：每行一首歌曲（单列行式） ===== */
+    .music-list {
+        display: block;
+    }
+    /* 列表头在行式布局下无意义，隐藏 */
+    .music-list .list-head {
+        display: none;
+    }
+    .music-list .list-item {
+        display: block;
+        width: 100%;
+        height: 48px;
+        line-height: 48px;
+        padding: 0;
+        box-sizing: border-box;
+        border-bottom: 1px solid rgba(255, 255, 255, .07);
+        border-radius: 0;
+        background: transparent;
+        margin: 0;
+        overflow: hidden;
+    }
+    .music-list .list-item:active {
+        background: rgba(255, 255, 255, .08);
+    }
+    /* 底部提示条 */
+    .music-list #list-foot {
+        width: 100%;
+        height: 44px;
+        line-height: 44px;
+        background: transparent;
+        border-bottom: none;
+        font-size: 13px;
+        color: rgba(255, 255, 255, .55);
+    }
+    /* 序号 */
+    .music-list .list-num {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 34px;
+        height: 48px;
+        line-height: 48px;
+        float: none;
+        text-align: center;
+        font-size: 13px;
+        color: rgba(255, 255, 255, .4);
+    }
+    .list-playing .list-num {
+        width: 34px;
+        height: 48px;
+        background-position: 10px 18px;
+        background-size: 14px 14px;
+    }
+    /* 歌名（左） + 歌手（右）同一行 */
+    .music-list .music-name {
+        display: block;
+        height: 48px;
+        line-height: 48px;
+        margin: 0 118px 0 34px;
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .music-list .auth-name {
+        position: absolute;
+        right: 34px;
+        top: 0;
+        float: none;
+        width: 80px;
+        height: 48px;
+        line-height: 48px;
+        margin: 0;
+        text-align: right;
+        font-size: 12px;
+        color: rgba(255, 255, 255, .5);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .music-list .music-album {
+        display: none;
+    }
+    .list-playing {
+        background: rgba(255, 158, 128, .1) !important;
+        box-shadow: none;
+    }
+    .list-playing .music-name,
+    .list-playing .auth-name,
+    .list-playing .list-num {
+        color: #ff9e80 !important;
+    }
+
+    /* 列表菜单不显示（桌面端 hover 菜单） */
+    .list-menu {
+        display: none !important;
+    }
+    .music-name-cult {
+        padding-right: 0 !important;
+    }
+
+    /* 移动端列表右侧小点菜单 */
+    .list-mobile-menu {
+        position: absolute;
+        display: block;
+        width: 30px;
+        height: 30px;
+        background-image: url(../images/player.png);
+        background-position: -30px -365px;
+        right: 2px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        cursor: pointer;
+        opacity: .7;
+    }
+
+    /* ===== 底部播放器：改成 App 风格迷你播放条 ===== */
+    .footer {
+        height: 76px;
+        background: rgba(15, 20, 28, .72);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(255, 255, 255, .08);
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, .2);
+        cursor: pointer;
+    }
+    .footer .con-btn,
+    .footer .progress {
+        cursor: default;
+    }
+    .footer .container {
+        position: relative;
+        height: 100%;
+        padding: 8px 12px 6px;
+        box-sizing: border-box;
+    }
+
+    /* 播放按钮组 */
+    .con-btn {
+        position: absolute;
+        left: 12px;
+        top: 10px;
+        width: 118px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .con-btn .player-btn {
+        transform: scale(0.85);
+        transform-origin: center;
+    }
+
+    /* 当前歌曲信息 */
+    .play-info {
+        display: block !important;
+        position: absolute;
+        left: 138px;
+        right: 12px;
+        top: 12px;
+        height: 20px;
+        line-height: 20px;
+        color: rgba(255, 255, 255, .85);
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: left;
+    }
+    .play-info .play-dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ff9e80;
+        margin-right: 6px;
+        vertical-align: middle;
+        box-shadow: 0 0 6px rgba(255, 158, 128, .6);
+    }
+    .play-info:active {
+        opacity: .7;
+    }
+
+    /* 进度条 */
+    .progress {
+        position: absolute;
+        left: 138px;
+        right: 12px;
+        top: 40px;
+        height: 16px;
+        margin: 0;
+        width: auto;
+    }
+    .progress-box {
+        height: 100%;
+    }
+    .progress .mkpgb-bar {
+        height: 3px;
+        background: rgba(255, 255, 255, .15);
+        border-radius: 2px;
+    }
+    .progress .mkpgb-cur {
+        height: 3px;
+        background: linear-gradient(90deg, #ff9e80, #ffccbc);
+        border-radius: 2px;
+    }
+    .progress .mkpgb-dot {
+        width: 10px;
+        height: 10px;
+        background: #fff;
+        box-shadow: 0 0 6px rgba(0, 0, 0, .4);
+    }
+
+    /* 音量控制隐藏 */
+    .vol {
+        display: none;
+    }
+
+    /* ===== 右侧播放器面板：移动端改成固定全屏 ===== */
+    .player {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 76px;
+        width: 100%;
+        height: auto;
+        float: none;
+        z-index: 200;
+        background: rgba(15, 20, 28, .82);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+    }
+    .player-close {
+        display: block;
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        width: 36px;
+        height: 36px;
+        line-height: 36px;
+        text-align: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .1);
+        color: rgba(255, 255, 255, .85);
+        font-size: 18px;
+        text-decoration: none;
+        z-index: 10;
+        transition: all .2s;
+    }
+    .player-close:active {
+        background: rgba(255, 255, 255, .2);
+    }
+
+    /* 全屏播放器封面 */
+    .player .cover {
+        width: 240px;
+        height: 240px;
+        margin: 66px auto 0;
+        border-radius: 16px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, .45);
+    }
+    .player .music-cover {
+        width: 240px;
+        height: 240px;
+        border-radius: 16px;
+    }
+
+    /* 全屏播放器歌词 */
+    .player .lyric {
+        position: absolute;
+        top: 320px;
+        left: 24px;
+        right: 24px;
+        bottom: 20px;
+        font-size: 15px;
+        line-height: 34px;
+        color: rgba(255, 255, 255, .6);
+    }
+    .player .lyric #lyric .lplaying {
+        color: #ff9e80;
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    /* 欢迎卡片适配 */
+    .player-welcome {
+        padding: 0 30px;
+    }
+    .welcome-card {
+        padding: 28px 22px;
+        border-radius: 20px;
+    }
+    .welcome-icon {
+        width: 72px;
+        height: 72px;
+        line-height: 72px;
+        font-size: 40px;
+    }
+    .welcome-title {
+        font-size: 15px;
+    }
+    .welcome-subtitle {
+        font-size: 14px;
+    }
+
+    /* 歌曲信息按钮移到安全位置 */
+    #music-info {
+        right: 14px;
+        bottom: 14px;
+        opacity: .5;
+    }
+
+    /* 搜索面板 */
+    #search-panel .search-head {
+        padding: 10px 0 6px;
+        background: transparent;
+    }
+    #search-panel .search-input-row {
+        display: flex;
+        gap: 8px;
+    }
+    #search-panel .search-input {
+        flex: 1;
+        height: 38px;
+        border-radius: 19px;
+        padding: 0 16px;
+        border: 1px solid rgba(255, 158, 128, .35);
+        background: rgba(255, 255, 255, .06);
+        color: #fff;
+        font-size: 14px;
+    }
+    #search-panel .search-input::placeholder {
+        color: rgba(255, 255, 255, .45);
+    }
+    #search-panel .search-source {
+        width: 76px;
+        height: 38px;
+        margin: 0;
+        padding: 0 8px;
+        border-radius: 19px;
+        border: 1px solid rgba(255, 158, 128, .35);
+        background: rgba(255, 158, 128, .1);
+        color: #ff9e80;
+        font-size: 12px;
+    }
+    #search-panel .search-hot-row {
+        margin-top: 10px;
+    }
+    #search-panel .hot-label {
+        display: block;
+        font-size: 12px;
+        color: rgba(255, 255, 255, .5);
+        margin-bottom: 8px;
+    }
+    #search-panel .search-hot-item {
+        font-size: 12px;
+        padding: 4px 11px;
+        margin: 0 6px 6px 0;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, .12);
+        background: rgba(255, 255, 255, .05);
+        color: rgba(255, 255, 255, .7);
+    }
+    #search-panel .search-hot-item:hover,
+    #search-panel .search-hot-item:active {
+        color: #ff9e80;
+        border-color: rgba(255, 158, 128, .4);
+        background: rgba(255, 158, 128, .1);
+    }
+
+    /* 榜单/歌单区域 */
+    #toplist-panel .toplist-head,
+    #user-sheet .sheet-title-bar,
+    #sheet .sheet-title-bar {
+        font-size: 16px;
+        color: #fff;
+        padding: 14px 4px 10px;
+        border-bottom: none;
+        font-weight: 500;
+    }
+    .sheet-list {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -6px;
+    }
+    .sheet-item {
+        width: 50%;
+        padding: 6px;
+        box-sizing: border-box;
+        float: none;
+    }
+    .sheet-cover {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 12px;
+        margin: 0 0 8px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+        transition: transform .2s;
+    }
+    .sheet-cover:active {
+        transform: scale(.96);
+    }
+    .sheet-name {
+        max-width: none;
+        font-size: 13px;
+        color: rgba(255, 255, 255, .85);
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: normal;
+        height: 36px;
+    }
+    #user-sheet .sheet-cover,
+    #toplist-panel .sheet-cover {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        border-radius: 12px;
+    }
+    #user-sheet .user-sheet-name {
+        font-size: 13px;
+        color: rgba(255, 255, 255, .85);
+        margin-top: 8px;
+    }
+
+    /* ===== 播放列表：两列封面（与推荐、我的歌单一致） ===== */
+    /* 注意：#sheet 没有 ID 级 .sheet-item 规则，上面的 .sheet-item{width:50%;float:none}
+       会让它退化成块级元素各占一行，这里用浮动补回两列 */
+    #sheet:after {
+        content: '';
+        display: block;
+        clear: both;
+    }
+    #sheet .sheet-item {
+        display: block;
+        float: left;
+        width: 50%;
+        padding: 6px;
+        margin: 0;
+        box-sizing: border-box;
+        vertical-align: top;
+    }
+    #sheet .sheet-cover {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 12px;
+        margin: 0 0 8px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+    }
+    #sheet .sheet-cover:active {
+        transform: scale(.96);
+    }
+    #sheet .sheet-name {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        max-width: none;
+        width: 100%;
+        height: 36px;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.4;
+        color: rgba(255, 255, 255, .85);
+        text-align: center;
+        white-space: normal;
+        overflow: hidden;
+    }
+    /* 正在播放的歌单：波形标记跟着封面走 */
+    #sheet .sheet-playing:before {
+        top: auto;
+        bottom: 44px;
+        left: 50%;
+        margin-left: -45px;
+    }
+    /* 播放列表里可能存在的分组标题栏，占满整行 */
+    #sheet .sheet-title-bar,
+    #sheet .list-head {
+        float: none;
+        width: 100%;
+    }
+
+    /* 登录弹窗美化（覆盖 layer 默认样式） */
+    .layui-layer {
+        background: rgba(30, 35, 48, .92) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, .4) !important;
+        border: 1px solid rgba(255, 255, 255, .1) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+    }
+    .layui-layer-title {
+        background: transparent !important;
+        border-bottom: 1px solid rgba(255, 255, 255, .08) !important;
+        color: #fff !important;
+        font-size: 15px !important;
+        padding: 14px 16px !important;
+    }
+    .layui-layer-setwin .layui-layer-close {
+        color: rgba(255, 255, 255, .7) !important;
+    }
+    .layui-layer-content {
+        color: rgba(255, 255, 255, .85) !important;
+        padding: 16px !important;
+    }
+    .mm-login-input {
+        width: 100%;
+        height: 42px;
+        border-radius: 21px;
+        border: 1px solid rgba(255, 158, 128, .35);
+        background: rgba(255, 255, 255, .06);
+        color: #fff;
+        padding: 0 16px;
+        font-size: 14px;
+        box-sizing: border-box;
+        outline: none;
+    }
+    .mm-login-input::placeholder {
+        color: rgba(255, 255, 255, .45);
+    }
+    input.mm-login-input::-webkit-outer-spin-button,
+    input.mm-login-input::-webkit-inner-spin-button {
+        -webkit-appearance: none !important;
+        appearance: none !important;
+        margin: 0 !important;
+        display: none !important;
+    }
+    input.mm-login-input[type=number] {
+        -moz-appearance: textfield;
+        appearance: textfield;
+    }
+    .layui-layer-btn {
+        padding: 0 16px 16px !important;
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+    }
+    .layui-layer-btn a {
+        height: 36px;
+        line-height: 36px;
+        border-radius: 18px;
+        padding: 0 20px;
+        font-size: 13px;
+        border: none !important;
+    }
+    .layui-layer-btn0 {
+        background: linear-gradient(90deg, #ff9e80, #ffccbc) !important;
+        color: #1a0f0a !important;
+    }
+    .layui-layer-btn1 {
+        background: rgba(255, 255, 255, .1) !important;
+        color: rgba(255, 255, 255, .8) !important;
+    }
+    .mm-login-help {
+        color: #ff9e80;
+    }
+}
+
+/* ================= 小于 620px（手机竖屏） ================= */
+@media screen and (max-width: 620px) {
+    /* 榜单/歌单封面：2 列 */
+    .sheet-item {
+        width: 50%;
+    }
+}
+
+/* ================= 小于 500px（小屏手机） ================= */
+@media screen and (max-width: 500px) {
+    .center {
+        bottom: 70px;
+    }
+    .footer {
+        height: 70px;
+    }
+    .footer .container {
+        padding: 7px 10px 5px;
+    }
+    .con-btn {
+        left: 10px;
+        top: 8px;
+        width: 108px;
+    }
+    .con-btn .player-btn {
+        transform: scale(0.78);
+    }
+    .play-info {
+        left: 124px;
+        top: 10px;
+        font-size: 12px;
+    }
+    .progress {
+        left: 124px;
+        right: 10px;
+        top: 36px;
+    }
+    .player {
+        bottom: 70px;
+    }
+    .player .cover {
+        width: 200px;
+        height: 200px;
+        margin-top: 58px;
+    }
+    .player .music-cover {
+        width: 200px;
+        height: 200px;
+    }
+    .player .lyric {
+        top: 274px;
+        left: 18px;
+        right: 18px;
+        bottom: 16px;
+        font-size: 14px;
+        line-height: 30px;
+    }
+    .sheet-item {
+        width: 50%;
+    }
+    .sheet-name {
+        font-size: 12px;
+    }
+}
+
+/* ================= 小于 380px（超小屏） ================= */
+@media screen and (max-width: 380px) {
+    .btn {
+        font-size: 12px;
+        padding: 0 10px;
+    }
+    .player .cover {
+        width: 180px;
+        height: 180px;
+    }
+    .player .music-cover {
+        width: 180px;
+        height: 180px;
+    }
+    .player .lyric {
+        top: 254px;
+    }
+}
