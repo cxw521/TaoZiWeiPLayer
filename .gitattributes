@@ -1,0 +1,10 @@
+# 统一使用 LF 行尾（部署环境为 Linux 服务器）
+* text=auto eol=lf
+
+# 二进制文件不转换
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.ico binary
+*.zip binary

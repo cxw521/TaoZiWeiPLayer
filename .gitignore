@@ -1,0 +1,14 @@
+# 服务器本地备份 / 临时文件
+.backup-*/
+*.zip
+*.bak*
+*.tgz
+*.tar.gz
+.DS_Store
+Thumbs.db
+
+# Python / 虚拟环境
+.venv/
+__pycache__/
+*.pyc
+musicdl_outputs/
