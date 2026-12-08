@@ -6,3 +6,9 @@
 *.tar.gz
 .DS_Store
 Thumbs.db
+
+# Python / 虚拟环境
+.venv/
+__pycache__/
+*.pyc
+musicdl_outputs/

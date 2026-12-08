@@ -60,7 +60,7 @@ function ajaxSearch() {
                 tempItem =  {
                     id: jsonData[i].id,  // 音乐ID
                     name: jsonData[i].name,  // 音乐名字
-                    artist: jsonData[i].artist[0], // 艺术家名字
+                    artist: Array.isArray(jsonData[i].artist) ? jsonData[i].artist[0] : jsonData[i].artist, // 艺术家名字（兼容字符串/数组）
                     album: jsonData[i].album,    // 专辑名字
                     source: jsonData[i].source,     // 音乐来源
                     url_id: jsonData[i].url_id,  // 链接ID
